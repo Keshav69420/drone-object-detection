@@ -1,0 +1,56 @@
+# Step-by-Step Guide to Run Drone Object Detection on Any Computer
+
+Yes! Since we have set this project up with **Docker**, it will run consistently on *any* computer without you needing to worry about installing the exact same versions of Python, PyTorch, or OpenCV on every new machine. 
+
+Here is exactly how you (or anyone else) can run this project from scratch using VS Code.
+
+## Prerequisites (What the new computer needs)
+Before starting, ensure the target computer has:
+1. **VS Code** installed.
+2. **Docker Desktop** installed and running.
+3. An **NVIDIA GPU** with outdated/updated drivers.
+4. (Windows/Linux) The **NVIDIA Container Toolkit** installed so Docker can access the GPU.
+
+---
+
+## Step 1: Open the Project in VS Code
+1. Open **VS Code**.
+2. Go to `File > Open Folder...` and select the `drone-object-detection3` folder.
+3. Open a new terminal inside VS Code by pressing `` Ctrl + ` `` or navigating to `Terminal > New Terminal` at the top.
+
+## Step 2: Add Your Data
+Move the images or videos you want to test into the `data/` folder.
+- For example: `data/Samples/my_test_video.mp4` or `data/my_new_image.jpg`.
+
+## Step 3: Start the Docker Container
+In the VS Code terminal, start your Docker container in the background. This will automatically download the required dependencies (if it's the first time on the new computer) and spin up an isolated environment:
+
+```bash
+docker-compose up -d
+```
+*(You'll know it's ready when you see `Started drone-detector-app`.)*
+
+## Step 4: Run Inference
+Now you can run the detection scripts exactly like you did before! You execute (`exec`) the python scripts *inside* the running container.
+
+**To detect objects in an IMAGE:**
+```bash
+docker exec -it drone-detector-app python src/detect_image.py data/your_image.jpg
+```
+
+**To detect objects in a VIDEO:**
+```bash
+docker exec -it drone-detector-app python src/detect_video.py data/your_video.mp4
+```
+
+*(Note: Ensure the file paths you provide match the files placed inside your `data/` folder).*
+
+## Step 5: View the Results
+The script will process your files using the YOLOv8 model (`models/best.pt`).
+Once it finishes processing, your annotated images or videos will magically appear in your local `outputs/inference/` folder. Double-click them in VS Code to see the results!
+
+## Step 6: Shutdown (When you're done)
+When you are completely finished working on the project for the day, simply stop your Docker container to free up computer resources:
+```bash
+docker-compose down
+```

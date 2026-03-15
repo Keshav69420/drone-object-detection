@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  drone-detector:
+    build: .
+    image: drone-detector:latest
+    container_name: drone-detector-app
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      # Mount local data and outputs directories to the container
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    ports:
+      - "8000:8000"
+    environment:
+      - DOCKER_ENV=1

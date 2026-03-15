@@ -1,0 +1,5 @@
+{
+  "name": "Drone Object Detection",
+  "description": "Real-Time Drone Object Detection using YOLOv8, OpenCV, and Docker",
+  "requestFramePermissions": []
+}

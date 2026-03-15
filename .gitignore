@@ -1,0 +1,28 @@
+# Web artifacts (Legacy)
+node_modules/
+dist/
+.DS_Store
+
+# Logs
+*.log
+build.log
+
+# Environment
+.env*
+!.env.example
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# YOLO / Project specific
+runs/
+outputs/inference/
+data/temp/
+data/VisDrone/
+*.pt
+!models/best.pt
+!yolov8n.pt
